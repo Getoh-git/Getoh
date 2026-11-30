@@ -12,10 +12,10 @@
       "transport": 357
     },
     "fresh_counts": {
-      "attractions": 413,
-      "restaurants": 447,
-      "cafes": 581,
-      "shopping": 961,
+      "attractions": 0,
+      "restaurants": 0,
+      "cafes": 0,
+      "shopping": 0,
       "transport": 0
     },
     "city_counts": {
@@ -57,12 +57,30 @@
     },
     "weather_cities_updated": 5,
     "failures": [
+      "attractions: Osaka: HTTP Error 502: Bad Gateway",
+      "attractions: Kyoto: The read operation timed out",
+      "attractions: Nara: The read operation timed out",
+      "attractions: Kobe: The read operation timed out",
+      "attractions: Kanazawa: The read operation timed out",
+      "attractions: no usable fresh data; kept previous snapshot",
+      "restaurants: Osaka: The read operation timed out",
       "restaurants: Kyoto: The read operation timed out",
+      "restaurants: Nara: The read operation timed out",
+      "restaurants: Kobe: The read operation timed out",
+      "restaurants: Kanazawa: skipped (time budget used up)",
+      "restaurants: no usable fresh data; kept previous snapshot",
+      "cafes: Osaka: skipped (time budget used up)",
+      "cafes: Kyoto: skipped (time budget used up)",
+      "cafes: Nara: skipped (time budget used up)",
+      "cafes: Kobe: skipped (time budget used up)",
+      "cafes: Kanazawa: skipped (time budget used up)",
+      "cafes: no usable fresh data; kept previous snapshot",
       "shopping: Osaka: skipped (time budget used up)",
       "shopping: Kyoto: skipped (time budget used up)",
       "shopping: Nara: skipped (time budget used up)",
       "shopping: Kobe: skipped (time budget used up)",
       "shopping: Kanazawa: skipped (time budget used up)",
+      "shopping: no usable fresh data; kept previous snapshot",
       "transport: Osaka: skipped (time budget used up)",
       "transport: Kyoto: skipped (time budget used up)",
       "transport: Nara: skipped (time budget used up)",
@@ -70,7 +88,7 @@
       "transport: Kanazawa: skipped (time budget used up)",
       "transport: no usable fresh data; kept previous snapshot"
     ],
-    "last_attempt_at": "2026-11-28T04:23:12+00:00",
+    "last_attempt_at": "2026-11-30T03:49:58+00:00",
     "sources": [
       "OpenStreetMap (Overpass API)",
       "Open-Meteo"
@@ -93,56 +111,56 @@
       "timezone": "Asia/Tokyo",
       "daily": [
         {
-          "date": "2026-11-28",
-          "weather_code": 55,
-          "temperature_max_c": 18.0,
-          "temperature_min_c": 9.8,
-          "precipitation_probability_max": 99
-        },
-        {
-          "date": "2026-11-29",
-          "weather_code": 3,
-          "temperature_max_c": 12.6,
-          "temperature_min_c": 8.1,
-          "precipitation_probability_max": 20
-        },
-        {
           "date": "2026-11-30",
-          "weather_code": 2,
-          "temperature_max_c": 14.5,
-          "temperature_min_c": 5.3,
+          "weather_code": 1,
+          "temperature_max_c": 14.6,
+          "temperature_min_c": 5.0,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-01",
-          "weather_code": 45,
-          "temperature_max_c": 17.0,
-          "temperature_min_c": 4.9,
-          "precipitation_probability_max": 0
+          "weather_code": 1,
+          "temperature_max_c": 18.3,
+          "temperature_min_c": 7.9,
+          "precipitation_probability_max": 4
         },
         {
           "date": "2026-12-02",
-          "weather_code": 45,
-          "temperature_max_c": 17.8,
-          "temperature_min_c": 7.8,
+          "weather_code": 1,
+          "temperature_max_c": 18.8,
+          "temperature_min_c": 10.2,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-03",
-          "weather_code": 53,
-          "temperature_max_c": 18.5,
-          "temperature_min_c": 8.3,
-          "precipitation_probability_max": 39
+          "weather_code": 80,
+          "temperature_max_c": 19.0,
+          "temperature_min_c": 8.8,
+          "precipitation_probability_max": 71
         },
         {
           "date": "2026-12-04",
-          "weather_code": 45,
-          "temperature_max_c": 18.0,
-          "temperature_min_c": 10.2,
-          "precipitation_probability_max": 12
+          "weather_code": 3,
+          "temperature_max_c": 15.5,
+          "temperature_min_c": 7.8,
+          "precipitation_probability_max": 18
+        },
+        {
+          "date": "2026-12-05",
+          "weather_code": 3,
+          "temperature_max_c": 16.6,
+          "temperature_min_c": 5.7,
+          "precipitation_probability_max": 30
+        },
+        {
+          "date": "2026-12-06",
+          "weather_code": 95,
+          "temperature_max_c": 21.9,
+          "temperature_min_c": 11.9,
+          "precipitation_probability_max": 71
         }
       ],
-      "updated_at": "2026-11-28T04:44:53+00:00"
+      "updated_at": "2026-11-30T04:12:18+00:00"
     },
     "kyoto": {
       "city": "Kyoto",
@@ -152,56 +170,56 @@
       "timezone": "Asia/Tokyo",
       "daily": [
         {
-          "date": "2026-11-28",
-          "weather_code": 61,
-          "temperature_max_c": 19.0,
-          "temperature_min_c": 7.8,
-          "precipitation_probability_max": 100
-        },
-        {
-          "date": "2026-11-29",
-          "weather_code": 53,
-          "temperature_max_c": 10.5,
-          "temperature_min_c": 5.9,
-          "precipitation_probability_max": 55
-        },
-        {
           "date": "2026-11-30",
           "weather_code": 1,
-          "temperature_max_c": 14.6,
+          "temperature_max_c": 14.5,
           "temperature_min_c": 4.1,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-01",
-          "weather_code": 2,
-          "temperature_max_c": 18.3,
-          "temperature_min_c": 4.4,
-          "precipitation_probability_max": 0
+          "weather_code": 1,
+          "temperature_max_c": 18.7,
+          "temperature_min_c": 8.0,
+          "precipitation_probability_max": 8
         },
         {
           "date": "2026-12-02",
-          "weather_code": 45,
-          "temperature_max_c": 17.6,
-          "temperature_min_c": 6.6,
+          "weather_code": 3,
+          "temperature_max_c": 18.1,
+          "temperature_min_c": 8.7,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-03",
-          "weather_code": 51,
-          "temperature_max_c": 18.5,
-          "temperature_min_c": 7.5,
-          "precipitation_probability_max": 35
+          "weather_code": 80,
+          "temperature_max_c": 18.6,
+          "temperature_min_c": 8.1,
+          "precipitation_probability_max": 78
         },
         {
           "date": "2026-12-04",
-          "weather_code": 45,
-          "temperature_max_c": 17.2,
-          "temperature_min_c": 9.1,
-          "precipitation_probability_max": 14
+          "weather_code": 3,
+          "temperature_max_c": 15.4,
+          "temperature_min_c": 6.7,
+          "precipitation_probability_max": 16
+        },
+        {
+          "date": "2026-12-05",
+          "weather_code": 3,
+          "temperature_max_c": 16.9,
+          "temperature_min_c": 4.6,
+          "precipitation_probability_max": 34
+        },
+        {
+          "date": "2026-12-06",
+          "weather_code": 95,
+          "temperature_max_c": 19.9,
+          "temperature_min_c": 10.7,
+          "precipitation_probability_max": 76
         }
       ],
-      "updated_at": "2026-11-28T04:44:53+00:00"
+      "updated_at": "2026-11-30T04:12:18+00:00"
     },
     "nara": {
       "city": "Nara",
@@ -211,56 +229,56 @@
       "timezone": "Asia/Tokyo",
       "daily": [
         {
-          "date": "2026-11-28",
-          "weather_code": 63,
-          "temperature_max_c": 17.0,
-          "temperature_min_c": 9.0,
-          "precipitation_probability_max": 100
-        },
-        {
-          "date": "2026-11-29",
-          "weather_code": 2,
-          "temperature_max_c": 11.1,
-          "temperature_min_c": 6.5,
-          "precipitation_probability_max": 51
-        },
-        {
           "date": "2026-11-30",
           "weather_code": 1,
-          "temperature_max_c": 14.8,
-          "temperature_min_c": 4.7,
+          "temperature_max_c": 15.0,
+          "temperature_min_c": 4.3,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-01",
           "weather_code": 1,
-          "temperature_max_c": 18.1,
-          "temperature_min_c": 8.0,
-          "precipitation_probability_max": 0
+          "temperature_max_c": 18.3,
+          "temperature_min_c": 10.0,
+          "precipitation_probability_max": 12
         },
         {
           "date": "2026-12-02",
-          "weather_code": 3,
-          "temperature_max_c": 17.3,
-          "temperature_min_c": 7.6,
+          "weather_code": 1,
+          "temperature_max_c": 19.2,
+          "temperature_min_c": 9.4,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-03",
-          "weather_code": 51,
-          "temperature_max_c": 18.9,
-          "temperature_min_c": 6.0,
-          "precipitation_probability_max": 39
+          "weather_code": 81,
+          "temperature_max_c": 19.1,
+          "temperature_min_c": 6.6,
+          "precipitation_probability_max": 78
         },
         {
           "date": "2026-12-04",
-          "weather_code": 45,
-          "temperature_max_c": 17.9,
-          "temperature_min_c": 10.7,
-          "precipitation_probability_max": 18
+          "weather_code": 51,
+          "temperature_max_c": 14.6,
+          "temperature_min_c": 5.4,
+          "precipitation_probability_max": 41
+        },
+        {
+          "date": "2026-12-05",
+          "weather_code": 2,
+          "temperature_max_c": 17.3,
+          "temperature_min_c": 5.1,
+          "precipitation_probability_max": 24
+        },
+        {
+          "date": "2026-12-06",
+          "weather_code": 95,
+          "temperature_max_c": 20.5,
+          "temperature_min_c": 10.3,
+          "precipitation_probability_max": 73
         }
       ],
-      "updated_at": "2026-11-28T04:44:53+00:00"
+      "updated_at": "2026-11-30T04:12:18+00:00"
     },
     "kobe": {
       "city": "Kobe",
@@ -270,56 +288,56 @@
       "timezone": "Asia/Tokyo",
       "daily": [
         {
-          "date": "2026-11-28",
-          "weather_code": 51,
-          "temperature_max_c": 17.8,
-          "temperature_min_c": 8.5,
-          "precipitation_probability_max": 89
-        },
-        {
-          "date": "2026-11-29",
-          "weather_code": 51,
-          "temperature_max_c": 11.4,
-          "temperature_min_c": 7.1,
-          "precipitation_probability_max": 31
-        },
-        {
           "date": "2026-11-30",
           "weather_code": 1,
-          "temperature_max_c": 14.2,
-          "temperature_min_c": 8.0,
+          "temperature_max_c": 14.1,
+          "temperature_min_c": 7.3,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-01",
-          "weather_code": 45,
-          "temperature_max_c": 17.3,
-          "temperature_min_c": 11.6,
-          "precipitation_probability_max": 0
+          "weather_code": 1,
+          "temperature_max_c": 17.9,
+          "temperature_min_c": 12.0,
+          "precipitation_probability_max": 2
         },
         {
           "date": "2026-12-02",
-          "weather_code": 45,
-          "temperature_max_c": 16.7,
-          "temperature_min_c": 11.7,
+          "weather_code": 1,
+          "temperature_max_c": 18.0,
+          "temperature_min_c": 12.8,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-03",
-          "weather_code": 51,
-          "temperature_max_c": 18.0,
-          "temperature_min_c": 11.9,
-          "precipitation_probability_max": 41
+          "weather_code": 80,
+          "temperature_max_c": 19.0,
+          "temperature_min_c": 12.9,
+          "precipitation_probability_max": 69
         },
         {
           "date": "2026-12-04",
-          "weather_code": 45,
-          "temperature_max_c": 17.4,
-          "temperature_min_c": 12.8,
-          "precipitation_probability_max": 10
+          "weather_code": 3,
+          "temperature_max_c": 14.9,
+          "temperature_min_c": 9.3,
+          "precipitation_probability_max": 20
+        },
+        {
+          "date": "2026-12-05",
+          "weather_code": 3,
+          "temperature_max_c": 16.6,
+          "temperature_min_c": 10.8,
+          "precipitation_probability_max": 36
+        },
+        {
+          "date": "2026-12-06",
+          "weather_code": 95,
+          "temperature_max_c": 21.4,
+          "temperature_min_c": 13.3,
+          "precipitation_probability_max": 76
         }
       ],
-      "updated_at": "2026-11-28T04:44:53+00:00"
+      "updated_at": "2026-11-30T04:12:18+00:00"
     },
     "kanazawa": {
       "city": "Kanazawa",
@@ -329,56 +347,56 @@
       "timezone": "Asia/Tokyo",
       "daily": [
         {
-          "date": "2026-11-28",
-          "weather_code": 63,
-          "temperature_max_c": 17.8,
-          "temperature_min_c": 10.4,
-          "precipitation_probability_max": 100
-        },
-        {
-          "date": "2026-11-29",
-          "weather_code": 63,
-          "temperature_max_c": 11.1,
-          "temperature_min_c": 6.9,
-          "precipitation_probability_max": 100
-        },
-        {
           "date": "2026-11-30",
           "weather_code": 2,
-          "temperature_max_c": 15.0,
-          "temperature_min_c": 6.9,
+          "temperature_max_c": 15.3,
+          "temperature_min_c": 6.3,
           "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-01",
-          "weather_code": 51,
-          "temperature_max_c": 18.6,
-          "temperature_min_c": 11.1,
-          "precipitation_probability_max": 67
+          "weather_code": 2,
+          "temperature_max_c": 18.5,
+          "temperature_min_c": 11.9,
+          "precipitation_probability_max": 100
         },
         {
           "date": "2026-12-02",
-          "weather_code": 51,
-          "temperature_max_c": 16.9,
-          "temperature_min_c": 5.1,
-          "precipitation_probability_max": 22
+          "weather_code": 3,
+          "temperature_max_c": 16.4,
+          "temperature_min_c": 9.3,
+          "precipitation_probability_max": 0
         },
         {
           "date": "2026-12-03",
-          "weather_code": 80,
-          "temperature_max_c": 19.7,
-          "temperature_min_c": 3.8,
-          "precipitation_probability_max": 73
+          "weather_code": 95,
+          "temperature_max_c": 20.1,
+          "temperature_min_c": 6.9,
+          "precipitation_probability_max": 99
         },
         {
           "date": "2026-12-04",
-          "weather_code": 81,
-          "temperature_max_c": 16.4,
-          "temperature_min_c": 11.2,
-          "precipitation_probability_max": 69
+          "weather_code": 55,
+          "temperature_max_c": 12.1,
+          "temperature_min_c": 3.7,
+          "precipitation_probability_max": 98
+        },
+        {
+          "date": "2026-12-05",
+          "weather_code": 3,
+          "temperature_max_c": 17.6,
+          "temperature_min_c": 2.9,
+          "precipitation_probability_max": 26
+        },
+        {
+          "date": "2026-12-06",
+          "weather_code": 95,
+          "temperature_max_c": 24.1,
+          "temperature_min_c": 10.5,
+          "precipitation_probability_max": 97
         }
       ],
-      "updated_at": "2026-11-28T04:44:54+00:00"
+      "updated_at": "2026-11-30T04:12:18+00:00"
     }
   },
   "events": [],
@@ -85432,5 +85450,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-28T04:23:12+00:00"
+  "updated_at": "2026-11-30T03:49:58+00:00"
 }
