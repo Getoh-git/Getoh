@@ -313,7 +313,7 @@ const tpKm=(a,b)=>{const r=Math.PI/180,dl=(b[1]-a[1])*r,dp=(b[0]-a[0])*r,x=Math.
 const tpMove=km=>Math.min(60,Math.max(15,tpR(10+3.5*km)));   // เวลาเดินทางในเมือง (นาที) จากระยะ กม.
 function tpHotel(){
   try{
-    const id=+(P.bk&&P.bk.hid)||(typeof stayId==="function"?stayId("Osaka"):0);if(!id)return null;
+    const id=+(P.bk&&P.bk.hid);if(!id)return null;
     const h=all().find(x=>x.id===id);if(!h)return null;
     const ex=hasLL(h);
     return{h,ex,ll:ex?[h.lat,h.lng]:(HC[h.area]||null),air:HAIR[h.area]||60};
@@ -335,8 +335,7 @@ function tpHotelBox(H){
   const op=a=>a.map(h=>`<option value="${h.id}" ${h.id===cur?"selected":""}>${esc(h.name)} · ${esc(h.area||"")}</option>`).join("");
   const sel=`<select onchange="tpHid(this.value)" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font-size:15px;background:#fff;margin-top:6px"><option value="">– ยังไม่เลือก (ใช้ค่ากลางโอซาก้า) –</option>${fv.length?`<optgroup label="★ ที่ชอบ">${op(fv)}</optgroup>`:""}<optgroup label="ทั้งหมด">${op(rest)}</optgroup></select>`;
   const info=H?`<div class="note" style="margin:6px 0 0">${esc(H.h.area||"")} · ไปสถานีโอซาก้า ~${tpAcc(H)} นาที · ไปสนามบิน ~${H.air} นาที · ระบบใช้คำนวณเวลาเดินทางจากที่พัก (ตัวเลือกเดียวกับแท็บเตรียมตัว)</div>${H.ex?"":`<div class="note" style="margin:4px 0 0;color:#9a3412">⚠ โรงแรมนี้ยังไม่ได้ปักหมุด ใช้ตำแหน่งกลางย่านโดยประมาณ <button class="chip" style="min-height:32px;padding:0 10px" onclick="placeFor(${H.h.id})">📍 ปักหมุด</button></div>`}`:`<div class="note" style="margin:6px 0 0">เลือกโรงแรมแล้วระบบจะคำนวณเวลาเดินทางจากที่พัก แนะนำที่ใกล้ที่พัก และเผื่อเวลาไป-กลับสถานี/สนามบินให้</div>`;
-  let kz="";try{const ks=stayOf("Kanazawa"),kh=ks&&find(ks.id);if(kh)kz=`<div class="note" style="margin:6px 0 0">🏮 คืน ${esc(ks.from)} → ${esc(ks.to)}: ${esc(kh.name)} (คานาซาวะ) · ${H?"ไม่เช็กเอาต์จาก "+esc(H.h.name)+" ของหนักฝากไว้ที่ห้อง":"ของหนักฝากไว้ที่โรงแรมโอซาก้า"}</div>`}catch(e){}
-  return `<div class="card" style="margin-bottom:10px"><b>🏨 ที่พักของทริป</b>${sel}${info}${kz}</div>`;
+  return `<div class="card" style="margin-bottom:10px"><b>🏨 ที่พักของทริป</b>${sel}${info}</div>`;
 }
 // ที่พักไหนเดินทางสะดวกตามแผนที่วางไว้ (ดูจากที่ในโอซาก้าที่เลือก + วันไปเมืองอื่น)
 function tpFit(){
@@ -874,7 +873,7 @@ function renderSG(){
   const days=Array.from({length:N+1-(ov?1:0)},(_,i)=>[i]),shown=SG.all?res:res.slice(0,3),lastD=ov?SG.d+1:SG.d;
   const dlab=i=>ov?sgFd(i)+" → "+sgFd(i+1)+(i===0?" · เริ่มวันถึง":i+1===N?" · กลับวันสุดท้าย":""):sgFd(i)+(i===0?" · วันถึง":i===N?" · วันกลับ":"");
   const info=[SG.d===0?`🛬 วันแรก เครื่องลง ${tm(F[0].arr,"Asia/Tokyo")} ระบบเผื่อเวลาเข้าเมือง เริ่มออกจากโอซาก้าได้ไม่เร็วกว่า ${sgT(e)}`:"",lastD===N?`🛫 วันสุดท้าย เครื่องออก ${tm(F[F.length-1].dep,"Asia/Tokyo")} ต้องกลับถึงโอซาก้าไม่เกิน ${sgT(l)}`:""].filter(Boolean);
-  const stayNote=pre?`🌙 วันแรกเดินทางไปนอนที่${mid} วันที่ 2 ขึ้นบัสเช้าไปเที่ยวชิราคาวาโกะ แล้วกลับโอซาก้าตอนเย็น · ตั้งเวลาออกจากโอซาก้าวันแรกด้านบน · ${(()=>{try{const ks=stayOf("Kanazawa"),kh=ks&&find(ks.id);return kh?"ที่พัก: "+esc(kh.name):"ที่พักคานาซาวะ (ดูในแท็บโรงแรม)"}catch(e){return"ที่พักคานาซาวะ (ดูในแท็บโรงแรม)"}})()}`:sg?"🏡 มินชุกุในหมู่บ้านมีห้องน้อย ควรจองล่วงหน้า (ข้อมูลที่พักไม่อยู่ในไฟล์) · ช่วง ม.ค.–ก.พ. บางปีมีงานไลท์อัพต้องจองแยก":`🏨 วันแรกเที่ยวชิราคาวาโกะแล้วนั่งบัสกลับมานอนที่${mid} · ที่พักไม่อยู่ในไฟล์ ต้องจองเอง`;
+  const stayNote=pre?`🌙 วันแรกเดินทางไปนอนที่${mid} วันที่ 2 ขึ้นบัสเช้าไปเที่ยวชิราคาวาโกะ แล้วกลับโอซาก้าตอนเย็น · ตั้งเวลาออกจากโอซาก้าวันแรกด้านบน · ที่พักคานาซาวะจองแล้ว (ดูในแท็บโรงแรม)`:sg?"🏡 มินชุกุในหมู่บ้านมีห้องน้อย ควรจองล่วงหน้า (ข้อมูลที่พักไม่อยู่ในไฟล์) · ช่วง ม.ค.–ก.พ. บางปีมีงานไลท์อัพต้องจองแยก":`🏨 วันแรกเที่ยวชิราคาวาโกะแล้วนั่งบัสกลับมานอนที่${mid} · ที่พักไม่อยู่ในไฟล์ ต้องจองเอง`;
   $("plan").innerHTML=`<button class="chip" style="margin-bottom:8px" onclick="tpView('trip')">← กลับแผนเที่ยว</button><h1>🏯 ตัวเลือกรถไปชิราคาวาโกะ</h1><p class="sub">เลือกวันและเวลา ระบบหาเที่ยวรถไฟ+รถบัสจากโอซาก้า แบบไป-กลับวันเดียวหรือค้าง 1 คืน จากตารางในไฟล์ที่อัปโหลด · ที่เลือกที่นี่จะไปอยู่ในแผนเที่ยวให้อัตโนมัติ</p>
   <div class="pinfo" style="background:#1f6b42">🗺️ แผนหลัก: ${sgFd(1)} ไปนอนคานาซาวะ → ${sgFd(2)} ชิราคาวาโกะ แล้วกลับโอซาก้า · <a href="#" style="color:inherit;text-decoration:underline" onclick="mpReset();return false">ใช้แผนหลักนี้</a></div>
   <div class="pinfo" style="background:#7a4b00;margin-top:8px">⚠️ ตารางรถบัสเป็นข้อมูล ณ ${esc(SGMETA.label)} (รถไฟ ณ ${esc(SGMETA.train)}) ก่อนเดินทางจริงตรวจเวลาล่าสุดและจองที่นั่งรถบัส หลายเที่ยวต้องจองล่วงหน้า${sgLinks()}</div>

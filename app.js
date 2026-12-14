@@ -310,21 +310,16 @@ async function setDecisionStatus(id,status){
 
 // ที่พักที่เลือกแล้ว (แก้ตรงนี้ถ้าแผนเปลี่ยน) · id อ้างอิงจาก hotels.js
 const STAY=[
-  {id:17,from:"3 ก.พ.",to:"7 ก.พ.",nights:4,note:"ห้องหลักที่โอซาก้า"},
-  {id:26,from:"4 ก.พ.",to:"5 ก.พ.",nights:1,note:"ค้างคานาซาวะ 1 คืน",keepsRoom:17}
+  {id:17,short:"E-stay ebisu",from:"3 ก.พ.",to:"7 ก.พ.",nights:4,note:"ห้องหลักที่โอซาก้า"},
+  {id:26,short:"Higashiguchi Ekimae",from:"4 ก.พ.",to:"5 ก.พ.",nights:1,note:"ค้างคานาซาวะ 1 คืน",keepsRoom:17}
 ];
-const stayOf=c=>STAY.find(x=>{const h=find(x.id);return h&&cityOf(h)===c})||null;
-const stayId=c=>{const s=stayOf(c);return s?s.id:0};   // ที่พักที่เลือกแล้วของเมืองนั้น (ใช้เป็นค่าเริ่มต้นในแท็บแผนเที่ยว/เตรียมตัว)
 function renderStay(){
   const el=$("stay");if(!el)return;
   const rows=STAY.map(s=>({s,h:find(s.id)})).filter(x=>x.h);
   const hero=document.querySelector(".hotel-hero");if(hero)hero.classList.toggle("compact",rows.length>0);
   if(!rows.length){el.innerHTML="";return}
-  const keep=STAY.find(s=>s.keepsRoom),kh=keep&&find(keep.keepsRoom);
   el.innerHTML=`<section class="stay-card" aria-label="ที่พักของเรา"><div class="eyebrow">GETOH · OSAKA TRIP 2027</div><h2>🏨 ที่พักของเรา</h2>
-    <div class="stay-tl" aria-hidden="true"><i style="flex:1;background:#059669"></i><i style="flex:1;background:#d97706"></i><i style="flex:2;background:#059669"></i></div>
-    ${rows.map(({s,h})=>`<div class="stay-row" onclick="detail(${h.id})"><div><b>${esc(h.name)}</b><small>${esc(CITY_TH[cityOf(h)]||cityOf(h))} · ${esc(s.note)} · ${s.nights} คืน${h.booked?" · ✅ จองแล้ว":""}</small></div><div class="dt">${esc(s.from)} → ${esc(s.to)}</div></div>`).join("")}
-    ${kh?`<div class="stay-note">🧳 คืนที่ ${esc(keep.from.split(" ")[0])}–${esc(keep.to.split(" ")[0])} ไม่เช็กเอาต์จาก ${esc(kh.name)} ฝากกระเป๋าใหญ่และของไว้ในห้องได้ ไปคานาซาวะแค่กระเป๋าใบเล็ก</div>`:""}</section>`;
+    ${rows.map(({s,h})=>`<div class="stay-row" onclick="detail(${h.id})"><div><b>${esc(s.short||h.name)}</b><small>${esc(CITY_TH[cityOf(h)]||cityOf(h))} · ${s.nights} คืน</small></div><div class="dt">${esc(s.from.replace(" ก.พ.",""))}–${esc(s.to)}</div></div>`).join("")}</section>`;
 }
 function draw(){
   const q=$("q")?$("q").value.toLowerCase():"",min=$("size")?+$("size").value:0,s=$("sort")?$("sort").value:"id";
@@ -722,9 +717,13 @@ const mpFl=i=>{ // เที่ยวบินของวันถึง/วั
 const mpDate=i=>new Date(F[0].arr+i*864e5).toLocaleDateString("th-TH",{timeZone:"Asia/Tokyo",day:"numeric",month:"short"});
 function renderMaster(){
   const el=$("mp");
-  if(el&&MP.length)el.innerHTML=`<div class="mp-h"><b>🗺️ แผนหลักของทริป</b><small>ฟิกเวลาเฉพาะตั๋วเครื่องบิน ที่เหลือยืดหยุ่น</small></div><div class="mp-row">${MP.map((d,i)=>`<button type="button" class="mp-d mp-${esc(d.k)}${mpFl(i)?" mp-fl":""}" onclick="mpGo(${i})"><small>วัน ${i+1} · ${esc(mpDate(i))}</small><span aria-hidden="true">${MPE[d.k]||"📍"}</span><b>${esc(d.t)}</b><em>🛏 ${esc(d.s)}</em>${mpFl(i)}</button>`).join("")}</div>`;
-  const hb=$("mp-hotel");
-  if(hb)hb.innerHTML=`<div><b>🏙️ โอซาก้า</b> พักยาวตลอดทริป ${NIGHTS} คืน ไม่เช็กเอาต์ (ของหนักเก็บไว้ตอนไปคานาซาวะ)</div><div><b>🏮 คานาซาวะ</b> 1 คืน · ${esc(mpDate(1))} → ${esc(mpDate(2))}</div>`;
+  const MPN={osaka:"โอซาก้า",kanazawa:"คานาซาวะ",sg:"ชิราคาวาโกะ"};
+  if(el&&MP.length){
+    const last=MP.length-1,stays=typeof STAY!=="undefined"?STAY.map(s=>({s,h:find(s.id)})).filter(x=>x.h):[];
+    el.innerHTML=`<div class="mp-card"><div class="mp-h"><b>แผนหลักของทริป</b><small>แตะหมุดเพื่อดูแผนของวันนั้น</small></div>
+      <div class="mp-pins">${MP.map((d,i)=>`<button type="button" class="mp-pin mp-${esc(d.k)}${i===last?" mp-end":""}" onclick="mpGo(${i})" aria-label="วัน ${i+1} ${esc(d.t)}"><i aria-hidden="true">${i===last?"✈️":(MPE[d.k]||"📍")}</i><b>${i===last?"บินกลับ":esc(MPN[d.k]||d.t)}</b><small>${esc(mpDate(i))}</small></button>`).join("")}</div>
+      ${stays.length?`<div class="mp-stays">${stays.map(({s,h})=>`<span>🛏 ${esc(s.short||h.name)} · ${esc(s.from.replace(" ก.พ.",""))}–${esc(s.to)}</span>`).join("")}</div>`:""}</div>`;
+  }
 }
 function mpGo(i){if(typeof TP!=="undefined"){TP.v="trip";TP.d=i;tpSave()}tab("plan")}
 (function(){ // หัวหน้าแรก: ช่วงวันที่และจำนวนคืน (อ่านจากไฟลท์ใน hotels.js)

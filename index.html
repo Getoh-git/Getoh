@@ -65,6 +65,30 @@ nav button.on{color:var(--sky);font-weight:700}nav button span{display:block;fon
 .stay-tl{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 4px;background:#e2e8f0}.stay-tl i{display:block}.stay-note{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:9px 11px;font-size:13px;margin-top:8px;color:#065f46}
 .stay-others{margin-top:14px}.stay-others>summary{cursor:pointer;padding:12px 14px;border:1px solid #eee2d4;border-radius:14px;background:#fff;color:#29394c;font-weight:700}
 .hotel-hero.compact{display:none}
+/* ===== หน้าแรก: โทนเดียวกันทั้งหน้า (ครีม · หมึกน้ำเงิน · พีช) ===== */
+#p-count .hx{border-radius:28px}
+#p-count .mp,#p-count .jl,#p-count .jl-det{margin:12px 0 0}
+#p-count .mp-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 12px 14px}
+#p-count .mp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 4px 12px}
+#p-count .mp-h b{font-size:15px;color:var(--ink)}#p-count .mp-h small{font-size:11px;color:var(--mut)}
+#p-count .mp-pins{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+#p-count .mp-pins::before{content:"";position:absolute;left:10%;right:10%;top:21px;border-top:2px dashed #C9BBA2}
+#p-count .mp-pin{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
+#p-count .mp-pin i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:19px}
+#p-count .mp-pin.mp-kanazawa i,#p-count .mp-pin.mp-sg i{border-color:var(--sky);background:#F9E6D0}
+#p-count .mp-pin.mp-end i{border-style:dashed}
+#p-count .mp-pin b{font-size:11px;font-weight:600;line-height:1.25;text-align:center;white-space:nowrap;letter-spacing:-.01em}
+#p-count .mp-pin small{font-size:11px;color:var(--mut)}
+#p-count .mp-stays{display:flex;flex-wrap:wrap;gap:6px;margin:14px 2px 0}
+#p-count .mp-stays span{background:var(--paper);border:1px solid #E6D8C0;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--ink)}
+#p-count .jl{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:14px 12px 10px}
+#p-count .jl-cap{color:var(--ink);font:600 13px/1.4 var(--ths,'Sarabun',sans-serif);margin:0 4px 10px}
+#p-count .jc{background:var(--paper);border:1.5px solid #E6D8C0;color:var(--ink)}
+#p-count .jc.on{background:#F9E6D0;border-color:var(--sky)}
+#p-count .jc b{color:var(--ink)}#p-count .jc small{color:var(--mut)}
+#p-count .jl-foot{color:var(--mut)}
+#p-count .jl-det{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:2px 14px;color:var(--ink)}
+#p-count .jl-det[open]{padding-bottom:12px}
 /* bottom sheet */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);width:100%;max-width:720px;max-height:88%;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
@@ -935,8 +959,7 @@ button.hx-temp{position:static;flex-direction:row;align-items:center;gap:6px;min
       <div class="hotel-stats" id="hotel-stats"></div>
     </header>
     <div id="stay"></div>
-    <div class="mp-hotel" id="mp-hotel"></div>
-    <details class="stay-others" id="hotel-others"><summary>🗂️ ตัวเลือกอื่นที่เคยดู / เปรียบเทียบโรงแรม</summary>
+        <details class="stay-others" id="hotel-others"><summary>🗂️ ตัวเลือกอื่นที่เคยดู / เปรียบเทียบโรงแรม</summary>
     <div class="hotel-section-head"><div><span class="eyebrow">OUR SHORTLIST</span><h2>โรงแรมที่เราสนใจ</h2><p>แตะการ์ดเพื่อดูรายละเอียด หรือกำหนดสถานะของโรงแรม</p></div><button class="btn o hotel-add" onclick="openForm()">＋ เพิ่มที่พัก</button></div>
     <div class="hotel-toolbar"><div class="chips" id="city-chips" aria-label="เลือกเมือง"></div><div class="chips" id="chips"></div><details class="hotel-filter"><summary>ตัวกรองและจัดการข้อมูล</summary><div class="hotel-filter-inner"><input type="search" id="q" placeholder="ค้นหาชื่อโรงแรมในรายการที่คัดไว้..." oninput="draw()"><div class="row2"><select id="size" onchange="draw()"><option value="0">ทุกขนาดห้อง</option><option value="15">15 m² ขึ้นไป</option><option value="20">20 m² ขึ้นไป</option><option value="25">25 m² ขึ้นไป</option></select><select id="sort" onchange="draw()"><option value="id">ลำดับเดิม</option><option value="pa">ราคา ต่ำ → สูง</option><option value="pd">ราคา สูง → ต่ำ</option><option value="sz">ห้องใหญ่ก่อน</option><option value="sc">คะแนนสูงก่อน</option></select></div><button class="btn o" style="margin-top:8px" onclick="manage()">⚙️ จัดการข้อมูลโรงแรม</button></div></details></div>
     <div class="hotel-content-grid"><main><div class="count" id="count"></div><div id="list" class="hotel-grid"></div></main>
