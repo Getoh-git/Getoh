@@ -313,6 +313,8 @@ const STAY=[
   {id:17,from:"3 ก.พ.",to:"7 ก.พ.",nights:4,note:"ห้องหลักที่โอซาก้า"},
   {id:26,from:"4 ก.พ.",to:"5 ก.พ.",nights:1,note:"ค้างคานาซาวะ 1 คืน",keepsRoom:17}
 ];
+const stayOf=c=>STAY.find(x=>{const h=find(x.id);return h&&cityOf(h)===c})||null;
+const stayId=c=>{const s=stayOf(c);return s?s.id:0};   // ที่พักที่เลือกแล้วของเมืองนั้น (ใช้เป็นค่าเริ่มต้นในแท็บแผนเที่ยว/เตรียมตัว)
 function renderStay(){
   const el=$("stay");if(!el)return;
   const rows=STAY.map(s=>({s,h:find(s.id)})).filter(x=>x.h);

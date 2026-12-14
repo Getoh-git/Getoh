@@ -8,18 +8,18 @@ function bkSet(k,v){P.bk[k]=v;psave()}
 function ckTog(k){P.ck[k]=!P.ck[k];psave();renderPrep()}
 function cpy(k){const v=P.bk[k]||"";if(!v)return toast("ยังไม่ได้กรอก");navigator.clipboard?navigator.clipboard.writeText(v).then(()=>toast("คัดลอกแล้ว"),()=>toast("คัดลอกไม่สำเร็จ")):toast("คัดลอกไม่ได้")}
 function renderPrep(){
-  const b=P.bk,H=all(),h=H.find(x=>x.id===+b.hid),h2=H.find(x=>x.id===+b.hid2),a=F[0],r=F[F.length-1],leave=r.ap-90*6e4;
+  const b=P.bk,H=all(),h=H.find(x=>x.id===(+b.hid||stayId("Osaka"))),h2=H.find(x=>x.id===(+b.hid2||stayId("Kanazawa"))),a=F[0],r=F[F.length-1],leave=r.ap-90*6e4;
   const inp=(k,l,ph,cp)=>`<label>${l}<div style="display:flex;gap:6px"><input value="${esc(b[k]||"")}" placeholder="${ph||""}" onchange="bkSet('${k}',this.value)">${cp?`<button class="btn o" style="width:auto;min-height:44px" onclick="cpy('${k}')">คัดลอก</button>`:""}</div></label>`;
   const tot=CK.reduce((n,g)=>n+g[1].length,0),done=CK.reduce((n,g)=>n+g[1].filter(x=>P.ck[x]).length,0);
   $("prep").innerHTML=`<h1>✈️ เตรียมตัว</h1><p class="sub">ข้อมูลในแท็บนี้เก็บในเครื่องนี้เท่านั้น</p>
   <div class="card"><div class="rvh" style="margin-top:0">🏨 โอซาก้า · พักยาว ไม่เช็กเอาต์</div>
-    <label>เลือกโรงแรม<select onchange="bkSet('hid',this.value);renderPrep()"><option value="">– ยังไม่เลือก –</option>${H.filter(x=>cityOf(x)==="Osaka").map(x=>`<option value="${x.id}" ${x.id===+b.hid?"selected":""}>${esc(x.name)}${x.booked?" ✅":""}</option>`).join("")}</select></label>
+    <label>เลือกโรงแรม<select onchange="bkSet('hid',this.value);renderPrep()"><option value="">– ยังไม่เลือก –</option>${H.filter(x=>cityOf(x)==="Osaka").map(x=>`<option value="${x.id}" ${x.id===(+b.hid||stayId("Osaka"))?"selected":""}>${esc(x.name)}${x.booked?" ✅":""}</option>`).join("")}</select></label>
     ${h?`<div class="kv"><span>ราคารวม ${nightsOf(h)} คืน</span><b>${price(h)}</b></div>`:""}
     ${inp("addr","ที่อยู่ (ภาษาญี่ปุ่น ไว้โชว์คนขับแท็กซี่)","〒...",1)}${inp("addrEn","ที่อยู่ (อังกฤษ)","",1)}${inp("tel","เบอร์โทรโรงแรม","+81...",1)}
     <div class="g2">${inp("cin","เช็กอินตั้งแต่","15:00")}${inp("cout","เช็กเอาต์ก่อน","11:00")}</div>${inp("link","ลิงก์ใบยืนยันการจอง","https://...")}
     ${/^https?:\/\//i.test(b.link||"")?`<a class="btn o" href="${esc(b.link)}" target="_blank" rel="noopener">เปิดใบยืนยันการจอง</a>`:""}</div>
   <div class="card" style="margin-top:10px"><div class="rvh" style="margin-top:0">🏮 คานาซาวะ · 1 คืน (${esc(mpDate(1))} → ${esc(mpDate(2))})</div>
-    <label>เลือกโรงแรม<select onchange="bkSet('hid2',this.value);renderPrep()"><option value="">– ยังไม่เลือก –</option>${H.filter(x=>cityOf(x)==="Kanazawa").map(x=>`<option value="${x.id}" ${x.id===+b.hid2?"selected":""}>${esc(x.name)}${x.booked?" ✅":""}</option>`).join("")}</select></label>
+    <label>เลือกโรงแรม<select onchange="bkSet('hid2',this.value);renderPrep()"><option value="">– ยังไม่เลือก –</option>${H.filter(x=>cityOf(x)==="Kanazawa").map(x=>`<option value="${x.id}" ${x.id===(+b.hid2||stayId("Kanazawa"))?"selected":""}>${esc(x.name)}${x.booked?" ✅":""}</option>`).join("")}</select></label>
     ${h2?`<div class="kv"><span>ราคารวม ${nightsOf(h2)} คืน</span><b>${price(h2)}</b></div>`:""}
     ${inp("addr2","ที่อยู่ (ภาษาญี่ปุ่น)","〒...",1)}${inp("tel2","เบอร์โทรโรงแรม","+81...",1)}
     <div class="note">โรงแรมโอซาก้าพักยาว ไม่เช็กเอาต์ ตอนไปคานาซาวะพกเป้ใบเล็ก ของหนักเก็บไว้ที่ห้องโอซาก้า</div></div>
