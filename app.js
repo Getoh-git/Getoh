@@ -174,7 +174,7 @@ function fav(id){favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setI
 
 function tab(t,keep){
   for(const x of ["count","hotels","plan","prep","style"]){
-    const panel=$("p-"+x),button=$("n-"+x),active=t===x;
+    const panel=$("p-"+x),button=$("n-"+x)||(x==="hotels"?$("n-more"):null),active=t===x;
     panel.classList.toggle("hide",!active);
     panel.setAttribute("aria-hidden",String(!active));
     button.classList.toggle("on",active);
@@ -186,7 +186,11 @@ function tab(t,keep){
   if(t==="prep"&&typeof renderPrep==="function")renderPrep();
   if(!keep)scrollTo(0,0);
 }
-const toMap=()=>{tab("hotels",1);const m=$("map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})};
+function openMore(){
+  const n=typeof all==="function"?all().length:"";
+  openSheet("เมนูเพิ่มเติม",`<button class="more-item" onclick="closeSheet();tab('hotels')"><span>🏨</span><div>โรงแรม<small>ที่พักของเรา ตัวเลือก และแผนที่${n?` · ${n} แห่ง`:""}</small></div></button>`);
+}
+const toMap=()=>{tab("hotels",1);const o=$("hotel-others");if(o)o.open=true;const m=$("map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})};
 function openSheet(t,html){$("st").textContent=t;$("sb").innerHTML=html;$("ov").classList.remove("hide");document.body.style.overflow="hidden"}
 function closeSheet(){$("ov").classList.add("hide");document.body.style.overflow=""}
 function toast(m){const o=$("toast");if(o)o.remove();const t=document.createElement("div");t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
@@ -303,6 +307,23 @@ async function setDecisionStatus(id,status){
   if(next)body.decisionStatus=next;else delete body.decisionStatus;
   await putHotel(id,body);renderDecisionBoard();
 }
+
+// ที่พักที่เลือกแล้ว (แก้ตรงนี้ถ้าแผนเปลี่ยน) · id อ้างอิงจาก hotels.js
+const STAY=[
+  {id:17,from:"3 ก.พ.",to:"7 ก.พ.",nights:4,note:"ห้องหลักที่โอซาก้า"},
+  {id:26,from:"4 ก.พ.",to:"5 ก.พ.",nights:1,note:"ค้างคานาซาวะ 1 คืน",keepsRoom:17}
+];
+function renderStay(){
+  const el=$("stay");if(!el)return;
+  const rows=STAY.map(s=>({s,h:find(s.id)})).filter(x=>x.h);
+  const hero=document.querySelector(".hotel-hero");if(hero)hero.classList.toggle("compact",rows.length>0);
+  if(!rows.length){el.innerHTML="";return}
+  const keep=STAY.find(s=>s.keepsRoom),kh=keep&&find(keep.keepsRoom);
+  el.innerHTML=`<section class="stay-card" aria-label="ที่พักของเรา"><div class="eyebrow">GETOH · OSAKA TRIP 2027</div><h2>🏨 ที่พักของเรา</h2>
+    <div class="stay-tl" aria-hidden="true"><i style="flex:1;background:#059669"></i><i style="flex:1;background:#d97706"></i><i style="flex:2;background:#059669"></i></div>
+    ${rows.map(({s,h})=>`<div class="stay-row" onclick="detail(${h.id})"><div><b>${esc(h.name)}</b><small>${esc(CITY_TH[cityOf(h)]||cityOf(h))} · ${esc(s.note)} · ${s.nights} คืน${h.booked?" · ✅ จองแล้ว":""}</small></div><div class="dt">${esc(s.from)} → ${esc(s.to)}</div></div>`).join("")}
+    ${kh?`<div class="stay-note">🧳 คืนที่ ${esc(keep.from.split(" ")[0])}–${esc(keep.to.split(" ")[0])} ไม่เช็กเอาต์จาก ${esc(kh.name)} ฝากกระเป๋าใหญ่และของไว้ในห้องได้ ไปคานาซาวะแค่กระเป๋าใบเล็ก</div>`:""}</section>`;
+}
 function draw(){
   const q=$("q")?$("q").value.toLowerCase():"",min=$("size")?+$("size").value:0,s=$("sort")?$("sort").value:"id";
   const L=all().filter(h=>(h.name.toLowerCase().includes(q)||(h.tag||"").toLowerCase().includes(q))&&(cityF==="ALL"||cityOf(h)===cityF)&&(area==="ALL"||(area==="FAV"?favs.has(h.id):h.area===area))&&(h.size||0)>=min);
@@ -312,8 +333,8 @@ function draw(){
   const order=[...new Set(all().map(cityOf))],cs=[...new Set(L.map(cityOf))].sort((x,y)=>order.indexOf(x)-order.indexOf(y));
   $("list").innerHTML=(cityF==="ALL"&&cs.length>1?cs.map(c=>{const g=L.filter(h=>cityOf(h)===c);return `<div class="city-head"><b>${esc(CITY_TH[c]||c)}</b><span>${esc(cityNote(c,g))} · ${g.length} โรงแรม · จองแล้ว ${g.filter(h=>h.booked).length}</span></div>`+g.map(card).join("")}).join(""):L.map(card).join(""))||`<div class="card" style="text-align:center;color:var(--mut)">ไม่พบโรงแรมในรายการนี้</div>`;
   L.forEach(h=>{if(photoSet.has(h.id))loadThumb(h.id)});
-  $("n").textContent=sel.length;$("act").classList.toggle("hide",!sel.length);$("n-hotels").innerHTML=`<span>🏨</span>โรงแรม (${all().length})`;
-  renderDecisionBoard();if(map)mapDraw();
+  $("n").textContent=sel.length;$("act").classList.toggle("hide",!sel.length);
+  renderDecisionBoard();renderStay();if(map)mapDraw();
 }
 function pick(id){sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id];draw()}
 
@@ -527,7 +548,7 @@ function setLL(id,lat,lng){
   const h=find(id);endPlace();if(!h)return;
   putHotel(id,{...h,lat:+lat.toFixed(6),lng:+lng.toFixed(6)});
 }
-function showOnMap(id){
+function showOnMap(id){const _o=$("hotel-others");if(_o)_o.open=true;
   const h=find(id);closeSheet();toMap();if(!map||!h||!hasLL(h))return;
   setTimeout(()=>{map.invalidateSize();map.setView([h.lat,h.lng],17)},90);
 }

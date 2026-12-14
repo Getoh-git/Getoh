@@ -58,6 +58,13 @@ nav button.on{color:var(--sky);font-weight:700}nav button span{display:block;fon
 #act{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:30;background:#020617;border:1px solid var(--sky);border-radius:16px;padding:8px;display:flex;gap:8px;align-items:center}
 #act .btn{min-height:46px;font-size:14px}
 #act em{font-style:normal;font-size:14px;padding:0 6px;white-space:nowrap}
+.more-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 12px;margin-bottom:8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:16px;cursor:pointer}.more-item span{font-size:24px}.more-item small{display:block;font-size:12px;color:var(--mut)}
+.stay-card{background:#fff;border:1px solid #eee2d4;border-radius:18px;padding:14px 16px;margin:14px 0;box-shadow:0 8px 24px rgba(82,65,47,.06);color:#29394c}
+.stay-card h2{font-size:20px;margin:2px 0 10px}.stay-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #f0e6da;cursor:pointer}
+.stay-row:first-of-type{border-top:0}.stay-row b{font-size:16px}.stay-row small{display:block;color:#7b8490;font-size:13px}.stay-row .dt{white-space:nowrap;font-weight:700;color:#0369a1;text-align:right}
+.stay-tl{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 4px;background:#e2e8f0}.stay-tl i{display:block}.stay-note{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:9px 11px;font-size:13px;margin-top:8px;color:#065f46}
+.stay-others{margin-top:14px}.stay-others>summary{cursor:pointer;padding:12px 14px;border:1px solid #eee2d4;border-radius:14px;background:#fff;color:#29394c;font-weight:700}
+.hotel-hero.compact{display:none}
 /* bottom sheet */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);width:100%;max-width:720px;max-height:88%;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
@@ -927,7 +934,9 @@ button.hx-temp{position:static;flex-direction:row;align-items:center;gap:6px;min
       <div class="hotel-hero-art" aria-hidden="true">🏯</div>
       <div class="hotel-stats" id="hotel-stats"></div>
     </header>
+    <div id="stay"></div>
     <div class="mp-hotel" id="mp-hotel"></div>
+    <details class="stay-others" id="hotel-others"><summary>🗂️ ตัวเลือกอื่นที่เคยดู / เปรียบเทียบโรงแรม</summary>
     <div class="hotel-section-head"><div><span class="eyebrow">OUR SHORTLIST</span><h2>โรงแรมที่เราสนใจ</h2><p>แตะการ์ดเพื่อดูรายละเอียด หรือกำหนดสถานะของโรงแรม</p></div><button class="btn o hotel-add" onclick="openForm()">＋ เพิ่มที่พัก</button></div>
     <div class="hotel-toolbar"><div class="chips" id="city-chips" aria-label="เลือกเมือง"></div><div class="chips" id="chips"></div><details class="hotel-filter"><summary>ตัวกรองและจัดการข้อมูล</summary><div class="hotel-filter-inner"><input type="search" id="q" placeholder="ค้นหาชื่อโรงแรมในรายการที่คัดไว้..." oninput="draw()"><div class="row2"><select id="size" onchange="draw()"><option value="0">ทุกขนาดห้อง</option><option value="15">15 m² ขึ้นไป</option><option value="20">20 m² ขึ้นไป</option><option value="25">25 m² ขึ้นไป</option></select><select id="sort" onchange="draw()"><option value="id">ลำดับเดิม</option><option value="pa">ราคา ต่ำ → สูง</option><option value="pd">ราคา สูง → ต่ำ</option><option value="sz">ห้องใหญ่ก่อน</option><option value="sc">คะแนนสูงก่อน</option></select></div><button class="btn o" style="margin-top:8px" onclick="manage()">⚙️ จัดการข้อมูลโรงแรม</button></div></details></div>
     <div class="hotel-content-grid"><main><div class="count" id="count"></div><div id="list" class="hotel-grid"></div></main>
@@ -935,6 +944,7 @@ button.hx-temp{position:static;flex-direction:row;align-items:center;gap:6px;min
       <details class="hotel-map-box" id="hotel-map-details"><summary>🗺️ ดูตำแหน่งโรงแรมบนแผนที่</summary><div class="note" id="mnote">แตะหมุดเพื่อดูรายละเอียดโรงแรม</div><div id="mauto" style="margin-top:8px"></div><div id="map"></div><div class="count" id="mcount"></div><div id="munpin"></div></details>
       <div class="decision-note"><b>💡 วิธีใช้ Getoh</b><p>กำหนดสถานะเป็นตัวเลือกหลัก ตัวเลือกสำรอง หรือเลือกแล้ว จากนั้นเลือกโรงแรมที่ต้องการเทียบเพื่อดูความต่างก่อนตัดสินใจ</p></div></aside>
     </div>
+    </details>
   </div>
 </section>
 
@@ -963,10 +973,10 @@ button.hx-temp{position:static;flex-direction:row;align-items:center;gap:6px;min
 
 <nav aria-label="เมนูหลัก">
   <button id="n-count" class="on" onclick="tab('count')"><span>⏳</span>หน้าแรก</button>
-  <button id="n-hotels" onclick="tab('hotels')"><span>🏨</span>โรงแรม</button>
   <button id="n-plan" onclick="tab('plan')"><span>🗓️</span>แผนเที่ยว</button>
   <button id="n-prep" onclick="tab('prep')"><span>✈️</span>เตรียมตัว</button>
   <button id="n-style" onclick="tab('style')"><span>👗</span>แต่งตัว</button>
+  <button id="n-more" onclick="openMore()" aria-haspopup="dialog"><span>⋯</span>เพิ่มเติม</button>
 </nav>
 
 <div id="ov" class="ov hide" onclick="if(event.target===this)closeSheet()">
